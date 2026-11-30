@@ -282,19 +282,6 @@ async function performSignIn() {
           fluid/>
     </form>
 
-    <div
-        class="sign-in__divider"
-        aria-hidden="true">
-
-      <span class="sign-in__divider-line"></span>
-
-      <span>
-        {{ t('iam.sign-in.divider') }}
-      </span>
-
-      <span class="sign-in__divider-line"></span>
-    </div>
-
     <p class="sign-in__footer">
       {{ t('iam.sign-in.no-account') }}
 
@@ -330,23 +317,8 @@ async function performSignIn() {
   font-size: 13px;
 }
 
-.sign-in__divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 24px 0 16px;
-  color: var(--ep-text-tertiary);
-  font-size: 12px;
-}
-
-.sign-in__divider-line {
-  flex: 1;
-  height: 1px;
-  background: var(--ep-border);
-}
-
 .sign-in__footer {
-  margin: 0;
+  margin: 24px 0 0;
   text-align: center;
   font-size: 13px;
   color: var(--ep-text-secondary);
