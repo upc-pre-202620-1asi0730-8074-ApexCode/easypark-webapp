@@ -568,11 +568,14 @@ function occupancyTone(value) {
 
     <div class="search-toolbar">
       <div class="search-box">
-        <i class="pi pi-search"></i>
+        <i
+            class="pi pi-search"
+            aria-hidden="true"></i>
 
         <pv-input-text
             v-model="search"
-            :placeholder="labels.search.placeholder"/>
+            :placeholder="labels.search.placeholder"
+            :aria-label="labels.search.placeholder"/>
       </div>
 
       <pv-select
