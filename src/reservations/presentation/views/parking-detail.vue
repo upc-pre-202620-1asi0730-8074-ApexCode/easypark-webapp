@@ -5,6 +5,7 @@ import {useI18n} from "vue-i18n";
 
 import useReservationsStore from "../../application/reservations.store.js";
 import {easyParkUiLabels} from "../../../shared/presentation/easypark-ui-labels.js";
+import FacilityMap from "../../../shared/presentation/components/facility-map.vue";
 
 const {locale} = useI18n();
 const route = useRoute();
@@ -123,11 +124,11 @@ function openAlternative(item) {
         class="parking-detail">
 
       <section class="panel parking-detail__main">
-        <div class="parking-detail__map">
-          <span class="parking-detail__map-marker">
-            <i class="pi pi-map-marker"></i>
-          </span>
-        </div>
+        <facility-map
+            class="parking-detail__map"
+            :facilities="[facility]"
+            :selected-id="facility.id"
+            height="260px"/>
 
         <div class="parking-detail__heading">
           <div>
@@ -297,29 +298,7 @@ function openAlternative(item) {
 }
 
 .parking-detail__map {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 220px;
   margin-bottom: 20px;
-  border-radius: 12px;
-  background:
-      linear-gradient(
-          135deg,
-          #eaf3ff,
-          #dbeafe
-      );
-}
-
-.parking-detail__map-marker {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 999px;
-  background: var(--ep-primary);
-  color: white;
-  font-size: 20px;
 }
 
 .parking-detail__heading {
