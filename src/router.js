@@ -13,6 +13,7 @@ import notificationsRoutes from "./notifications/presentation/notifications-rout
 import {authenticationGuard} from "./iam/infrastructure/authentication.guard.js";
 
 const about = () => import('./shared/presentation/views/about.vue');
+const legalDocument = () => import('./shared/presentation/views/legal-document.vue');
 const pageNotFound = () => import('./shared/presentation/views/page-not-found.vue');
 
 const routes = [
@@ -27,6 +28,18 @@ const routes = [
         name: 'about',
         component: about,
         meta: {title: 'About', public: true}
+    },
+    {
+        path: '/legal/terms',
+        name: 'legal-terms',
+        component: legalDocument,
+        meta: {title: 'Terms of Service', public: true, document: 'terms'}
+    },
+    {
+        path: '/legal/privacy',
+        name: 'legal-privacy',
+        component: legalDocument,
+        meta: {title: 'Privacy Policy', public: true, document: 'privacy'}
     },
     {
         path: '/iam',

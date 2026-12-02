@@ -1,11 +1,94 @@
 ﻿{
+  "map": {
+    "ariaLabel": "Mapa de estacionamientos",
+    "locate": "Mi ubicación",
+    "locateError": "No pudimos obtener tu ubicación.",
+    "locateUnsupported": "La geolocalización no está disponible en este navegador.",
+    "youAreHere": "Estás aquí",
+    "spacesFree": "libres",
+    "full": "Lleno"
+  },
+  "legal": {
+    "back": "Volver",
+    "updated": "Última actualización: noviembre de 2026",
+    "terms": {
+      "title": "Términos de servicio",
+      "intro": "Estos Términos de servicio regulan el uso de la aplicación web de EasyPark. Al crear una cuenta o usar la plataforma aceptas estos términos.",
+      "sections": {
+        "acceptance": {
+          "heading": "1. Aceptación de los términos",
+          "body": "Al acceder o usar EasyPark confirmas que has leído, entendido y aceptas quedar obligado por estos términos. Si no estás de acuerdo, no debes usar la plataforma."
+        },
+        "service": {
+          "heading": "2. Descripción del servicio",
+          "body": "EasyPark conecta a conductores con operadores de estacionamiento, permitiendo a los conductores buscar establecimientos, ver disponibilidad y precios, y reservar espacios, y a los operadores gestionar sus establecimientos, espacios y accesos."
+        },
+        "accounts": {
+          "heading": "3. Cuentas y responsabilidad",
+          "body": "Eres responsable de la exactitud de la información que proporcionas y de mantener tus credenciales seguras. Eres responsable de toda la actividad realizada bajo tu cuenta."
+        },
+        "reservations": {
+          "heading": "4. Reservas y cancelaciones",
+          "body": "Una reserva está sujeta a la disponibilidad y a las tarifas publicadas por el operador. Puedes cancelar una reserva según las condiciones mostradas al momento de reservar."
+        },
+        "conduct": {
+          "heading": "5. Uso aceptable",
+          "body": "Te comprometes a no usar la plataforma con fines ilícitos, a no interferir en su funcionamiento y a no intentar acceder a datos que no te pertenecen."
+        },
+        "liability": {
+          "heading": "6. Limitación de responsabilidad",
+          "body": "EasyPark se ofrece con fines académicos y con el mejor esfuerzo. No somos responsables de daños indirectos derivados del uso o de la imposibilidad de uso de la plataforma."
+        },
+        "changes": {
+          "heading": "7. Cambios en los términos",
+          "body": "Podemos actualizar estos términos. La versión actualizada entra en vigencia una vez publicada en la aplicación. El uso continuado implica la aceptación de los cambios."
+        }
+      }
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "intro": "Esta Política de privacidad explica cómo EasyPark recopila, usa y protege tus datos personales.",
+      "sections": {
+        "collection": {
+          "heading": "1. Datos que recopilamos",
+          "body": "Recopilamos los datos que proporcionas al registrarte y usar la plataforma: correo, nombre, teléfono, datos del vehículo e historial de reservas. No almacenamos datos de tarjetas en esta aplicación."
+        },
+        "use": {
+          "heading": "2. Cómo usamos tus datos",
+          "body": "Usamos tus datos para autenticarte, gestionar tu perfil y vehículos, procesar reservas y accesos, y mostrarte información de estacionamientos relevante."
+        },
+        "sharing": {
+          "heading": "3. Compartición de datos",
+          "body": "Compartimos solo los datos estrictamente necesarios con el operador del establecimiento que reservas, para validar tu acceso. No vendemos tus datos a terceros."
+        },
+        "location": {
+          "heading": "4. Ubicación",
+          "body": "Si usas la función «Mi ubicación» en el mapa, tu navegador solicita tu ubicación para centrar el mapa. Esta ubicación se usa en tu navegador y no se almacena en nuestros servidores."
+        },
+        "security": {
+          "heading": "5. Seguridad",
+          "body": "Las contraseñas se almacenan como hashes y la comunicación con el backend usa HTTPS. Ningún sistema es completamente seguro, por lo que recomendamos usar una contraseña fuerte y única."
+        },
+        "rights": {
+          "heading": "6. Tus derechos",
+          "body": "Puedes acceder y actualizar tus datos personales desde tu perfil, y solicitar la eliminación de tu cuenta contactándonos."
+        },
+        "contact": {
+          "heading": "7. Contacto",
+          "body": "Para consultas sobre esta política o tus datos, contacta al equipo de EasyPark a través de los canales publicados por tu institución."
+        }
+      }
+    }
+  },
   "layout": {
     "skip-to-content": "Saltar al contenido principal",
     "main-navigation": "Navegación principal",
     "open-menu": "Abrir menú de navegación",
     "language": "Idioma",
     "home": "Inicio",
-    "about": "Acerca de EasyPark"
+    "about": "Acerca de EasyPark",
+    "legal-navigation": "Legal",
+    "footer-rights": "© 2026 EasyPark. Todos los derechos reservados."
   },
   "common": {
     "cancel": "Cancelar",
@@ -170,7 +253,6 @@
       "subtitle": "Accede a tu cuenta de conductor o administrador",
       "remember": "Recordarme",
       "submit": "Iniciar sesión",
-      "divider": "o",
       "no-account": "¿Aún no tienes cuenta?",
       "sign-up-link": "Regístrate aquí",
       "registered": "Tu cuenta fue creada. Ya puedes iniciar sesión.",
@@ -184,6 +266,8 @@
       "title": "Crea tu cuenta",
       "subtitle": "Regístrate como conductor o como administrador de estacionamiento",
       "submit": "Crear cuenta",
+      "terms-prefix": "Al crear una cuenta aceptas nuestros",
+      "terms-and": "y la",
       "has-account": "¿Ya tienes cuenta?",
       "sign-in-link": "Inicia sesión",
       "errors": {
