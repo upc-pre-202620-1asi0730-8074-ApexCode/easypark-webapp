@@ -82,7 +82,7 @@ const easyParkPreset = definePreset(Material, {
 
 createApp(App)
     .use(i18n)
-    .use(PrimeVue, { theme: { preset: easyParkPreset, options: { darkModeSelector: '.easypark-dark' } }, ripple: true })
+    .use(PrimeVue, { theme: { preset: easyParkPreset, options: { darkModeSelector: '.easypark-dark' } }, ripple: true, license: import.meta.env.VITE_PRIME_UI_LICENSE_KEY })
     .use(ConfirmationService)
     .use(DialogService)
     .use(ToastService)
