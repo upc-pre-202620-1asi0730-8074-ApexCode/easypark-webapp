@@ -431,6 +431,16 @@ function clearEmailFailure() {
         </div>
       </div>
 
+      <p class="sign-up__terms">
+        {{ t('iam.sign-up.terms-prefix') }}
+        <router-link :to="{name: 'legal-terms'}">
+          {{ t('legal.terms.title') }}
+        </router-link>
+        {{ t('iam.sign-up.terms-and') }}
+        <router-link :to="{name: 'legal-privacy'}">
+          {{ t('legal.privacy.title') }}</router-link>.
+      </p>
+
       <pv-button
           type="submit"
           :label="t('iam.sign-up.submit')"
@@ -527,6 +537,20 @@ function clearEmailFailure() {
   color: var(--ep-text);
   font-size: 13px;
   font-weight: 600;
+}
+
+.sign-up__terms {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ep-text-secondary);
+}
+
+.sign-up__terms a {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ep-primary);
 }
 
 .sign-up__footer {

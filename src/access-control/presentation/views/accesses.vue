@@ -384,11 +384,16 @@ function averageStayLabel() {
 
       <div class="access-filters">
         <div class="access-search">
-          <i class="pi pi-search"></i>
+          <i
+              class="pi pi-search"
+              aria-hidden="true"></i>
 
           <pv-input-text
               v-model="search"
               :placeholder="
+                labels.access.search
+              "
+              :aria-label="
                 labels.access.search
               "/>
         </div>

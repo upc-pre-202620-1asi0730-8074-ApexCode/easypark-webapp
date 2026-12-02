@@ -212,6 +212,28 @@ function toggleDrawer() {
         class="app-main">
       <router-view/>
     </main>
+
+    <footer class="app-footer">
+      <span class="app-footer__copy">
+        {{ t('layout.footer-rights') }}
+      </span>
+
+      <nav
+          class="app-footer__links"
+          :aria-label="t('layout.legal-navigation')">
+        <router-link :to="{name: 'legal-terms'}">
+          {{ t('legal.terms.title') }}
+        </router-link>
+
+        <router-link :to="{name: 'legal-privacy'}">
+          {{ t('legal.privacy.title') }}
+        </router-link>
+
+        <router-link :to="{name: 'about'}">
+          {{ t('about.title') }}
+        </router-link>
+      </nav>
+    </footer>
   </template>
 </template>
 
@@ -288,9 +310,41 @@ function toggleDrawer() {
   background: var(--ep-page);
 }
 
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px 40px;
+  border-top: 1px solid var(--ep-border);
+  background: var(--ep-surface);
+  color: var(--ep-text-secondary);
+  font-size: 12px;
+}
+
+.app-footer__links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.app-footer__links a {
+  color: var(--ep-text-secondary);
+  text-decoration: none;
+}
+
+.app-footer__links a:hover {
+  color: var(--ep-primary);
+}
+
 @media (max-width: 1279px) {
   .app-header {
     padding: 16px 24px;
+  }
+
+  .app-footer {
+    padding: 18px 24px;
   }
 
   .app-nav {

@@ -1,11 +1,94 @@
 ﻿{
+  "map": {
+    "ariaLabel": "Map of parking facilities",
+    "locate": "Locate me",
+    "locateError": "We couldn't get your location.",
+    "locateUnsupported": "Geolocation is not available in this browser.",
+    "youAreHere": "You are here",
+    "spacesFree": "free",
+    "full": "Full"
+  },
+  "legal": {
+    "back": "Back",
+    "updated": "Last updated: November 2026",
+    "terms": {
+      "title": "Terms of Service",
+      "intro": "These Terms of Service govern your use of the EasyPark web application. By creating an account or using the platform you agree to these terms.",
+      "sections": {
+        "acceptance": {
+          "heading": "1. Acceptance of the terms",
+          "body": "By accessing or using EasyPark you confirm that you have read, understood and agree to be bound by these terms. If you do not agree, you must not use the platform."
+        },
+        "service": {
+          "heading": "2. Description of the service",
+          "body": "EasyPark connects drivers with parking operators, allowing drivers to search facilities, view availability and prices, and reserve spaces, and allowing operators to manage their facilities, spaces and access."
+        },
+        "accounts": {
+          "heading": "3. Accounts and responsibility",
+          "body": "You are responsible for the accuracy of the information you provide and for keeping your credentials secure. You are responsible for all activity carried out under your account."
+        },
+        "reservations": {
+          "heading": "4. Reservations and cancellations",
+          "body": "A reservation is subject to the availability and the rates published by the operator. You may cancel a reservation under the conditions shown at the time of booking."
+        },
+        "conduct": {
+          "heading": "5. Acceptable use",
+          "body": "You agree not to use the platform for unlawful purposes, not to interfere with its operation and not to attempt to access data that does not belong to you."
+        },
+        "liability": {
+          "heading": "6. Limitation of liability",
+          "body": "EasyPark is provided on an academic, best-effort basis. We are not liable for indirect damages arising from the use or the inability to use the platform."
+        },
+        "changes": {
+          "heading": "7. Changes to the terms",
+          "body": "We may update these terms. The updated version is effective once published in the application. Continued use implies acceptance of the changes."
+        }
+      }
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "This Privacy Policy explains how EasyPark collects, uses and protects your personal data.",
+      "sections": {
+        "collection": {
+          "heading": "1. Data we collect",
+          "body": "We collect the data you provide when registering and using the platform: e-mail, name, phone, vehicle data and reservation history. We do not store card data in this application."
+        },
+        "use": {
+          "heading": "2. How we use your data",
+          "body": "We use your data to authenticate you, manage your profile and vehicles, process reservations and access, and show you relevant parking information."
+        },
+        "sharing": {
+          "heading": "3. Data sharing",
+          "body": "We share only the data strictly necessary with the operator of the facility you reserve, so that your access can be validated. We do not sell your data to third parties."
+        },
+        "location": {
+          "heading": "4. Location",
+          "body": "If you use the \"Locate me\" feature on the map, your browser requests your location to center the map. This location is used in your browser and is not stored on our servers."
+        },
+        "security": {
+          "heading": "5. Security",
+          "body": "Passwords are stored as hashes and communication with the backend uses HTTPS. No system is completely secure, so we recommend using a strong, unique password."
+        },
+        "rights": {
+          "heading": "6. Your rights",
+          "body": "You may access and update your personal data from your profile, and request the deletion of your account by contacting us."
+        },
+        "contact": {
+          "heading": "7. Contact",
+          "body": "For questions about this policy or your data, contact the EasyPark team through the channels published by your institution."
+        }
+      }
+    }
+  },
   "layout": {
     "skip-to-content": "Skip to main content",
     "main-navigation": "Main navigation",
     "open-menu": "Open navigation menu",
     "language": "Language",
     "home": "Home",
-    "about": "About EasyPark"
+    "about": "About EasyPark",
+    "legal-navigation": "Legal",
+    "footer-rights": "© 2026 EasyPark. All rights reserved."
   },
   "common": {
     "cancel": "Cancel",
@@ -170,7 +253,6 @@
       "subtitle": "Access your driver or administrator account",
       "remember": "Remember me",
       "submit": "Sign in",
-      "divider": "or",
       "no-account": "Don't have an account yet?",
       "sign-up-link": "Sign up here",
       "registered": "Your account was created. You can sign in now.",
@@ -184,6 +266,8 @@
       "title": "Create your account",
       "subtitle": "Sign up as a driver or as a parking administrator",
       "submit": "Create account",
+      "terms-prefix": "By creating an account you accept our",
+      "terms-and": "and",
       "has-account": "Already have an account?",
       "sign-in-link": "Sign in",
       "errors": {

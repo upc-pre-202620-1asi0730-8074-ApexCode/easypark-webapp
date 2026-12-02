@@ -9,6 +9,7 @@ import useReservationsStore from "../../../reservations/application/reservations
 import useMonitoringAlertsStore from "../../../monitoring-alerts/application/monitoring-alerts.store.js";
 
 import {easyParkUiLabels} from "../easypark-ui-labels.js";
+import FacilityMap from "../components/facility-map.vue";
 
 const {t, locale} = useI18n();
 const router = useRouter();
@@ -183,84 +184,13 @@ function openFacility(facility) {
   });
 }
 
-function markerStyle(facility, index) {
-  const facilities =
-      filteredFacilities.value;
-
-  const valid =
-      facilities.filter(item =>
-          Number.isFinite(Number(item.latitude)) &&
-          Number.isFinite(Number(item.longitude))
-      );
-
-  if (
-      !Number.isFinite(Number(facility.latitude)) ||
-      !Number.isFinite(Number(facility.longitude)) ||
-      valid.length < 2
-  ) {
-    const positions = [
-      [26, 28],
-      [58, 43],
-      [44, 67],
-      [70, 78],
-      [30, 76],
-      [73, 24]
-    ];
-
-    const [left, top] =
-        positions[index % positions.length];
-
-    return {
-      left: `${left}%`,
-      top: `${top}%`
-    };
-  }
-
-  const latitudes =
-      valid.map(item =>
-          Number(item.latitude)
-      );
-
-  const longitudes =
-      valid.map(item =>
-          Number(item.longitude)
-      );
-
-  const minLat = Math.min(...latitudes);
-  const maxLat = Math.max(...latitudes);
-  const minLng = Math.min(...longitudes);
-  const maxLng = Math.max(...longitudes);
-
-  const latRange =
-      Math.max(maxLat - minLat, 0.000001);
-
-  const lngRange =
-      Math.max(maxLng - minLng, 0.000001);
-
-  return {
-    left:
-        `${15 +
-        (
-            (
-                Number(facility.longitude) -
-                minLng
-            ) /
-            lngRange
-        ) * 70}%`,
-
-    top:
-        `${15 +
-        (
-            1 -
-            (
-                (
-                    Number(facility.latitude) -
-                    minLat
-                ) /
-                latRange
-            )
-        ) * 70}%`
-  };
+function openFacilityById(facilityId) {
+  router.push({
+    name: 'reservations-parking-detail',
+    params: {
+      facilityId
+    }
+  });
 }
 
 function spotsFor(facility) {
@@ -638,11 +568,14 @@ function occupancyTone(value) {
 
     <div class="search-toolbar">
       <div class="search-box">
-        <i class="pi pi-search"></i>
+        <i
+            class="pi pi-search"
+            aria-hidden="true"></i>
 
         <pv-input-text
             v-model="search"
-            :placeholder="labels.search.placeholder"/>
+            :placeholder="labels.search.placeholder"
+            :aria-label="labels.search.placeholder"/>
       </div>
 
       <pv-select
@@ -738,27 +671,11 @@ function occupancyTone(value) {
         </button>
       </section>
 
-      <section class="search-map">
-        <button
-            v-for="(facility, index) in filteredFacilities"
-            :key="facility.id"
-            type="button"
-            class="search-map__marker"
-            :class="{
-              'search-map__marker--full':
-                facility.availableSpots === 0
-            }"
-            :style="markerStyle(facility, index)"
-            :aria-label="facility.name"
-            @click="openFacility(facility)">
-
-          {{
-            facility.name
-                .charAt(0)
-                .toUpperCase()
-          }}
-        </button>
-      </section>
+      <facility-map
+          class="search-map"
+          :facilities="filteredFacilities"
+          height="500px"
+          @select="openFacilityById"/>
     </div>
   </section>
 </template>
@@ -1019,59 +936,6 @@ function occupancyTone(value) {
   font-size: 11px;
 }
 
-.search-map {
-  position: relative;
-  min-height: 500px;
-  overflow: hidden;
-  border: 1px solid #cfe0f5;
-  border-radius: 12px;
-  background:
-      linear-gradient(
-          135deg,
-          #eaf3ff,
-          #d9e9fb
-      );
-}
-
-.search-map::before,
-.search-map::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-      linear-gradient(
-          30deg,
-          transparent 48%,
-          rgba(255,255,255,.45) 49%,
-          rgba(255,255,255,.45) 51%,
-          transparent 52%
-      );
-}
-
-.search-map::after {
-  transform: rotate(90deg);
-}
-
-.search-map__marker {
-  position: absolute;
-  z-index: 2;
-  transform: translate(-50%, -50%);
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--ep-success);
-  color: white;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.search-map__marker--full {
-  background: var(--ep-danger);
-}
-
 @media (max-width: 1000px) {
   .dashboard-summary {
     grid-template-columns:
@@ -1104,7 +968,7 @@ function occupancyTone(value) {
   }
 
   .search-map {
-    min-height: 360px;
+    height: 360px !important;
   }
 }
 </style>
